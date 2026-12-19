@@ -49,6 +49,8 @@ def validate(data: bytes) -> None:
 
 
 if __name__ == "__main__":
+    if not os.path.isfile(SOURCE):
+        raise SystemExit(f"missing shipped picture: {SOURCE}")
     with open(SOURCE, "rb") as handle:
         payload = handle.read()
     validate(payload)
